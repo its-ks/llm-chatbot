@@ -1,0 +1,16 @@
+chat_bot.py
+  h_976ffe645b304d 1-2,6-7,26-39,45-67,70-77,81-87,94-109,115-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.9.3",
+  "base_commit_sha": "d0633b8a792f1118dfff165dc19c296d783eb7e2",
+  "branch": "main",
+  "prompts": {},
+  "humans": {
+    "h_976ffe645b304d": {
+      "author": "Kaushalendra Singh <its.ks6342@gmail.com>"
+    }
+  },
+  "integrity": {"v":1,"commit":"d0633b8a792f1118dfff165dc19c296d783eb7e2","tree":"26dd3024d42c312af81a33d816017002d7da8353","files":{"chat_bot.py":"683cb542b31c116c8c67c15446b332e118c26ff0"},"digest":"54325f1f7c037aca997f42a2a710ef935e1fc65a9cce35b0474b202222ddee8c"}
+}
