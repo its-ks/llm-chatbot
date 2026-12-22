@@ -25,18 +25,49 @@ class CHATBOT:
         self.total_tokens = 0
         self.input_tokens = 0
         self.output_tokens = 0
+        self.iteration = 0
 
     # Sliding window to keep the last few messages in the conversation history
-    def trim_messages(self, max_number=4):
-        if (len(self.messages) < max_number):
+    # def trim_messages(self, max_number=4):
+    #     if (len(self.messages) < max_number):
+    #         return
+
+    #     system_message = [m for m in self.messages if m["role"] == "system"]
+    #     other_messages = [m for m in self.messages if m["role"] != "system"]
+
+    #     trimmed_messages = other_messages[-max_number:]
+
+    #     self.messages = [*system_message, *trimmed_messages]
+
+    # Summarize the first five messages in the conversation history every 5 iterations
+    def summarize_messages(self):
+        if self.iteration % 5 != 0:
             return
 
         system_message = [m for m in self.messages if m["role"] == "system"]
         other_messages = [m for m in self.messages if m["role"] != "system"]
 
-        trimmed_messages = other_messages[-max_number:]
+        early_messages = other_messages[:5]
+        last_messages = other_messages[5:]
 
-        self.messages = [*system_message, *trimmed_messages]
+        summarize_response = self.llm.chat.completions.create(
+            model='openai/gpt-oss-20b',
+            messages=[
+                *early_messages,
+                {"role": "user", "content": "Please summarize the above conversation in a concise manner keeping facts intact. Do not add any new information."}
+            ]
+        )
+
+        summarized_message = {
+            "role": "system",
+            "content": f'''Summary of five early messages: {summarize_response.choices[0].message.content}'''
+        }
+
+        self.messages = [*system_message, summarized_message, *last_messages]
+
+        print(f"Summarized messages: {summarized_message['content']}")
+
+        print("Summarization is successful.")
 
     def bot(self, message):
         self.messages.append({"role": "user", "content": message})
@@ -74,7 +105,8 @@ class CHATBOT:
         # self.input_tokens += response.usage.prompt_tokens
         # self.output_tokens += response.usage.completion_tokens
 
-        self.trim_messages()
+        # self.trim_messages()
+        self.summarize_messages()
         return response_text
 
     def chat(self):
@@ -87,6 +119,7 @@ class CHATBOT:
 
         print("Welcome to the chat bot! Type 'q' to quit.")
         while True:
+            self.iteration += 1
             user_input = input("You: ").strip()
             if user_input.lower() == "q":
                 print("Goodbye!")
@@ -99,9 +132,9 @@ class CHATBOT:
                     "Input exceeds the maximum token limit of 200. Please shorten your message.")
                 continue
 
-            if self.total_tokens > 500:
+            if self.total_tokens > 5000:
                 print(
-                    "Total tokens exceeded the maximum limit of 500. Please start a new conversation.")
+                    "Total tokens exceeded the maximum limit of 5000. Please start a new conversation.")
                 break
 
             self.bot(user_input)
@@ -109,8 +142,8 @@ class CHATBOT:
             # print(f"Bot: {response}")
 
     def report(self):
-        # for message in self.messages:
-        #     print(message)
+        for message in self.messages:
+            print(message)
         print(f"Consumed tokens: {self.total_tokens}")
         print(f"Input tokens: {self.input_tokens}")
         print(f"Output tokens: {self.output_tokens}")
