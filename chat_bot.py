@@ -36,7 +36,7 @@ class CHATBOT:
 
         trimmed_messages = other_messages[-max_number:]
 
-        self.messages = system_message + trimmed_messages
+        self.messages = [*system_message, *trimmed_messages]
 
     def bot(self, message):
         self.messages.append({"role": "user", "content": message})
