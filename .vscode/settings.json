@@ -2,5 +2,6 @@
     "code-runner.executorMap": {
         "python": "\"C:\\Users\\Kaushalendra Singh\\.virtualenvs\\Ai_Engineering-E-PEqv5E\\Scripts\\python.exe\" -u"
     },
-    "python.terminal.useEnvFile": true
+    "python.terminal.useEnvFile": true,
+    "python-envs.defaultEnvManager": "ms-python.python:pipenv"
 }
